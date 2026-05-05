@@ -1,0 +1,48 @@
+[package]
+name        = "wpf"
+version     = { workspace = true }
+edition     = { workspace = true }
+license     = { workspace = true }
+description = "Watchful Packet Firewall — eBPF-powered connection observer and blocker with a TUI."
+default-run = "wpf"
+
+[[bin]]
+name = "wpf"
+path = "src/main.rs"
+
+[features]
+default = ["ebpf"]
+# Disable the eBPF loader (for CI / non-Linux dev). The TUI still runs with
+# the synthetic demo event source.
+ebpf = ["dep:aya", "dep:aya-log"]
+
+[dependencies]
+wpf-common         = { path = "../wpf-common" }
+aya                = { workspace = true, optional = true }
+aya-log            = { workspace = true, optional = true }
+anyhow             = { workspace = true }
+thiserror          = { workspace = true }
+bytemuck           = { workspace = true }
+bytes              = { workspace = true }
+tokio              = { workspace = true }
+tracing            = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap               = { workspace = true }
+serde              = { workspace = true }
+serde_json         = { workspace = true }
+rusqlite           = { workspace = true }
+r2d2               = { workspace = true }
+r2d2_sqlite        = { workspace = true }
+dirs               = { workspace = true }
+ratatui            = { workspace = true }
+crossterm          = { workspace = true }
+time               = { workspace = true }
+ipnet              = { workspace = true }
+hickory-resolver   = { workspace = true }
+nix                = { workspace = true }
+
+[build-dependencies]
+# Build step embeds the compiled eBPF object if present.
+
+[dev-dependencies]
+tempfile = "3.10"

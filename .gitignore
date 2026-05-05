@@ -1,0 +1,30 @@
+# Cargo build artifacts
+/target
+**/*.rs.bk
+Cargo.lock.bak
+
+# Runtime data
+/data
+/logs
+wpf.log
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local config / credentials
+config.local.toml
+.env
+.env.*
+!.env.example
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS cruft
+.DS_Store
+Thumbs.db

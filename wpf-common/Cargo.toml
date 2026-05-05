@@ -1,0 +1,20 @@
+[package]
+name        = "wpf-common"
+version     = { workspace = true }
+edition     = { workspace = true }
+license     = { workspace = true }
+description = "Types shared between the wpf userspace daemon and its eBPF program."
+
+[features]
+default = ["userspace"]
+# When building the eBPF crate we disable std/bytemuck and stay no_std.
+userspace = ["std", "bytemuck", "serde", "aya-pod"]
+std       = []
+bytemuck  = ["dep:bytemuck"]
+serde     = ["dep:serde"]
+aya-pod   = ["dep:aya"]
+
+[dependencies]
+bytemuck = { workspace = true, optional = true }
+serde    = { workspace = true, optional = true }
+aya      = { workspace = true, optional = true }

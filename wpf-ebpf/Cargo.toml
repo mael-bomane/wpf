@@ -1,0 +1,19 @@
+[package]
+name        = "wpf-ebpf"
+version     = { workspace = true }
+edition     = { workspace = true }
+license     = { workspace = true }
+description = "eBPF programs for wpf: TCP/UDP connection observability + per-IP egress blocking."
+publish     = false
+
+[[bin]]
+name = "wpf-ebpf"
+path = "src/main.rs"
+
+[dependencies]
+aya-ebpf     = { workspace = true }
+aya-log-ebpf = { workspace = true }
+wpf-common   = { path = "../wpf-common", default-features = false }
+
+# aya-ebpf forbids std; this crate compiles exclusively for `bpfel-unknown-none`.
+# Profile overrides for this package live in the workspace root Cargo.toml.

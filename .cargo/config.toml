@@ -1,0 +1,11 @@
+# Only the ebpf crate builds for bpfel. Userspace crates default to the host triple.
+[target.bpfel-unknown-none]
+rustflags = [
+  "-C", "link-arg=--btf",
+  "-C", "debuginfo=2",
+  "-C", "linker=bpf-linker",
+]
+
+[alias]
+xtask = "run --package xtask --"
+build-ebpf = "build --target bpfel-unknown-none --release -p wpf-ebpf -Z build-std=core"
